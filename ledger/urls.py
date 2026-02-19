@@ -2,7 +2,6 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path("recipes/list/", views.recipe_list),
-    path("recipe/1/", views.recipe1),
-    path("recipe/2/", views.recipe2),
+    path("recipes/", views.recipe_list, name="recipe-list"),
+    path("recipe/<int:pk>/", views.recipe_detail, name="recipe-detail"),
 ]
