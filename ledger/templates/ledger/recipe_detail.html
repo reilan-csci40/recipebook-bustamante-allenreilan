@@ -3,11 +3,14 @@
 {% block content %}
 <h2>{{ recipe.name }}</h2>
 
+<p><strong>Author:</strong> {{ recipe.author.name }}</p>
+<p><strong>Created on:</strong> {{ recipe.created_on|date:"F j, Y, g:i a" }}</p>
+<p><strong>Last updated:</strong> {{ recipe.updated_on|date:"F j, Y, g:i a" }}</p>
+
+<h3>Ingredients:</h3>
 <ul>
     {% for ingredient in recipe.ingredients.all %}
-        <li>
-            {{ ingredient.quantity }} - {{ ingredient.ingredient.name }}
-        </li>
+        <li>{{ ingredient.quantity }} - {{ ingredient.ingredient.name }}</li>
     {% endfor %}
 </ul>
 

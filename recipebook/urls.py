@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
-    path('', include('ledger.urls')),  # connects your app to root
     path('admin/', admin.site.urls),
+    path('', include('ledger.urls')),  # include your app routes
+    path('accounts/', include('django.contrib.auth.urls')),  # login/logout/password reset
 ]
