@@ -1,0 +1,19 @@
+{% extends "ledger/base.html" %}
+
+{% block content %}
+
+<p>
+    Upload a new image for <strong>{{ recipe.name }}</strong>
+</p>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Upload Image</button>
+</form>
+
+<p>
+    <a href="{% url 'recipe-detail' recipe.pk %}">Back to Recipe</a>
+</p>
+
+{% endblock %}

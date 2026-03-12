@@ -1,18 +1,52 @@
 {% extends "ledger/base.html" %}
 
 {% block content %}
+
 <h2>{{ recipe.name }}</h2>
 
-<p><strong>Author:</strong> {{ recipe.author.name }}</p>
-<p><strong>Created on:</strong> {{ recipe.created_on|date:"F j, Y, g:i a" }}</p>
-<p><strong>Last updated:</strong> {{ recipe.updated_on|date:"F j, Y, g:i a" }}</p>
+<p>
+    <strong>Author:</strong> {{ recipe.author.name }}
+</p>
 
-<h3>Ingredients:</h3>
+<p>
+    <strong>Created:</strong> {{ recipe.created_on }}
+</p>
+
+<p>
+    <strong>Updated:</strong> {{ recipe.updated_on }}
+</p>
+
+<h3>Ingredients</h3>
+
 <ul>
-    {% for ingredient in recipe.ingredients.all %}
-        <li>{{ ingredient.quantity }} - {{ ingredient.ingredient.name }}</li>
+    {% for ri in recipe.ingredients.all %}
+        <li>
+            {{ ri.ingredient.name }} — {{ ri.quantity }}
+        </li>
+    {% empty %}
+        <li>No ingredients listed.</li>
     {% endfor %}
 </ul>
 
-<a href="{% url 'recipe-list' %}">Back to list</a>
+<h3>Images</h3>
+
+{% for img in recipe.images.all %}
+    <div>
+        <img src="{{ img.image.url }}" alt="{{ img.description }}" width="300">
+        <p>{{ img.description }}</p>
+    </div>
+{% empty %}
+    <p>No images uploaded.</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+    <p>
+        <a href="{% url 'add-image' recipe.pk %}">Upload Image</a>
+    </p>
+{% endif %}
+
+<p>
+    <a href="{% url 'recipe-list' %}">Back to Recipes</a>
+</p>
+
 {% endblock %}
